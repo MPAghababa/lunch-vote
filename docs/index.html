@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf0">
+<meta name="description" content="Five people, four meals, one recommendation. See who pays for a great average and find a better week.">
+<meta property="og:title" content="Pizza wins. Sam loses. | The Lunch Vote">
+<meta property="og:description" content="Can you improve Sam’s week for four points? Change the votes and try three ways to pick lunch.">
+<meta property="og:image" content="https://mpaghababa.github.io/lunch-vote/comparison.png">
+<meta property="og:image:alt" content="Sam gains 15 points, while the other four give up 19 in total.">
+<title>The Lunch Vote · MP Aghababa</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wordmark"><span class="logo" aria-hidden="true">☻</span> The Lunch Vote</div>
+ <div class="actions"><button id="about">How it works</button><button id="copy">Copy link</button></div>
+</header>
+<main>
+ <div class="intro">
+  <h1><span id="title">Pizza wins.</span> <em id="twist">Sam loses.</em></h1>
+  <p id="story">Four people love pizza. One gives it a 1. The average still picks pizza every day.</p>
+ </div>
+ <div class="workspace">
+  <section class="votes">
+   <div class="row"><h2>Rate the menu</h2><button id="reset">↺ Reset</button></div>
+   <p>Change any score. 1 = hate it, 5 = love it.</p>
+   <table><caption class="sr">Individual ratings for each lunch</caption>
+    <thead><tr id="foods"><th scope="col">Team</th></tr></thead>
+    <tbody id="ballot"></tbody>
+    <tfoot><tr id="averages"><th scope="row">Average</th></tr></tfoot>
+   </table>
+   <label class="veto"><input type="checkbox" id="veto"> Treat a 1 as a veto</label>
+   <div class="examples">
+    <label for="example">Try a group</label>
+    <select id="example"><option value="0">Pizza every day</option><option value="1">Two rival camps</option><option value="2">Everyone agrees</option><option hidden disabled value="custom">Custom ratings</option></select>
+   </div>
+  </section>
+  <section class="result">
+   <h2>Pick a rule</h2>
+   <div id="modes" role="group" aria-label="Lunch rule">
+    <button data-mode="average" aria-pressed="true">Top average</button>
+    <button data-mode="floor" aria-pressed="false">Best minimum</button>
+    <button data-mode="week" aria-pressed="false">Fair week</button>
+   </div>
+   <p id="rule"></p>
+   <div id="results">
+   <div id="plan" aria-label="Five-day menu"></div>
+   <div class="stats"><div>Group total <strong id="total"></strong></div><div>Lowest total <strong id="low"></strong></div></div>
+   <p id="legend">Daily ratings, Monday to Friday · Total at right</p>
+   <div id="bars" aria-label="Weekly satisfaction by person"></div>
+   <div id="trade" hidden><label for="step">Points given up <b id="cost"></b></label><input id="step" type="range" min="0" max="4" step="1"><small id="slope"></small></div>
+   <button id="try">Try a fair week</button>
+   </div>
+   <p id="notice" aria-live="polite" class="sr"></p>
+  </section>
+ </div>
+ <details id="notes">
+  <summary>What does “fair” mean here?</summary>
+  <div class="notes">
+   <p><b>Top average</b> repeats the meal with the highest total rating. A tie goes to the better minimum score, then the first meal on the menu.</p>
+   <p><b>Best minimum</b> repeats the meal with the highest individual floor. It breaks ties by group total, then menu order.</p>
+   <p><b>Fair week</b> checks every five-meal mix. It maximizes the lowest weekly total, then group points, then variety. There are 56 possible mixes before vetoes. The slider moves through the tradeoffs where the lowest total improves, also called the Pareto frontier. Tied mixes favor earlier menu items. Meal order is for display.</p>
+   <p><b>Assumptions</b> Everyone rates all four meals on a comparable scale. Scores add across days. The veto removes every meal with a 1 before scoring. Without it, a 1 counts as a preference. This example uses fictional people and explicit ratings.</p>
+  </div>
+ </details>
+ <footer><span>Built by <a href="https://www.linkedin.com/in/mpaghababa/">MP Aghababa, PhD</a></span><a href="https://github.com/MPAghababa/lunch-vote">View source on GitHub</a></footer>
+</main>
+<dialog id="linkDialog"><form method="dialog"><h2>Link to your ratings</h2><p id="linkInfo">Copy this link to reopen the same scores and rule. Anyone with the link can see these ratings.</p><input aria-label="Link to your ratings" id="url" readonly><button>Done</button></form></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to change votes and run the optimizer.</noscript>
+</body>
+</html>
